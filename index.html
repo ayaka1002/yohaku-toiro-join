@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yohaku toiro｜月額メンバー</title>
+<meta name="claude:search" content="オンラインコミュニティ「yohaku toiro」の月額メンバー募集ページ。スクロールしながら、コミュニティの考え方、実際の配信や講座のスライド、参加のしかたと料金を読み、申し込みボタンから参加できる。アースカラーと細いゴシック体の縦長ランディングページで、読み進めるとマーカー線が引かれていく。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ece8e1,#1b1f1a);
+--paper:light-dark(#f6f3ee,#232821);
+--ink:light-dark(#2b2a26,#ebe6dc);
+--sub:light-dark(#6c675e,#b3ad9f);
+--green:light-dark(#1f4128,#14261a);
+--onG:#efe9dd;
+--pink:light-dark(#c9708d,#e08fa9);
+--sand:light-dark(#d8cfc1,#3a3d34);
+--mk:light-dark(rgba(176,134,34,.40),rgba(176,134,34,.50));
+--line:light-dark(#d4ccbf,#3b4037)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;background:var(--bg);color:var(--ink);font:300 16px/1.95 "Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;letter-spacing:.04em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-weight:400;line-height:1.6;letter-spacing:.06em;margin:0}
+h2{font-size:clamp(22px,5.4vw,32px)}
+p{margin:0 0 1.2em}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+.nar{max-width:640px;margin:0 auto}
+section{padding:96px 0}
+.en{font-family:"Libre Baskerville",serif;letter-spacing:.02em}
+.lab{font-family:"Libre Baskerville",serif;font-size:13px;color:var(--pink);letter-spacing:.08em;display:block;margin-bottom:14px}
+p,li,figcaption,small,summary{text-wrap:pretty}
+h1,h2,h3,.big{text-wrap:balance}
+.mk{background:linear-gradient(transparent 62%,var(--mk) 62%) no-repeat 0 0/0% 100%;transition:background-size 1.3s cubic-bezier(.6,.1,.2,1) .2s;padding:0 2px}
+.mk.on{background-size:100% 100%}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
+.rv.on{opacity:1;transform:none}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 34px;border-radius:999px;background:var(--green);color:var(--onG);text-decoration:none;font-weight:400;font-size:16px;letter-spacing:.1em;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.ghost:focus-visible,.nav button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.btn small{font-size:12px;opacity:.8}
+.ghost{display:inline-block;padding:10px 4px;color:var(--sub);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--pink);z-index:30}
+#dot{position:fixed;left:16px;bottom:18px;width:34px;height:34px;border-radius:50%;z-index:30;background:conic-gradient(var(--green) var(--p,0%),transparent 0);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
+#dot::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--bg)}
+
+/* hero */
+.hero{position:relative;display:block;color:#2b2a26;background:#d6d8d8;overflow:hidden;min-height:max(100svh,900px)}
+@media(max-width:599px){.hero .ghost{display:none}}
+.hero h1,.hero .lead,.hero .tag,.hero .logo{text-shadow:none;color:#2a241e}.hero h1{font-weight:500}.hero .lead,.hero .tag{font-weight:500;color:#3a3129}
+.hero .bg{position:absolute;inset:0;display:block;overflow:hidden}
+.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 100%;transform:scale(1.04);transform-origin:50% 100%;animation:heroIn 2.4s cubic-bezier(.2,.6,.2,1) forwards}
+@keyframes heroIn{to{transform:scale(1)}}
+@media(max-width:899px){.hero{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;height:162vw;background:#d6d8d8}.hero .w{padding-top:22px;padding-bottom:0}.hero .bg img{object-position:40% 100%;transform-origin:50% 100%}}
+.hero .w{position:relative;z-index:1;width:100%;padding-top:clamp(40px,7vw,64px);padding-bottom:40px}
+@media(min-width:900px){.hero{background:#d6d8d8;display:flex;align-items:center;min-height:100svh}.hero{justify-content:flex-start}.hero .bg img{object-position:50% 80%;transform-origin:50% 80%}.hero .w{max-width:1180px;padding-left:0}}
+
+
+.hero .mk{--mk:rgba(176,134,34,.40)}
+.hero .btn{background:#1f4128;color:#efe9dd}
+.hero .ghost{color:#3b3832;border-bottom-color:currentColor}
+.scroll{position:absolute;z-index:1;right:clamp(18px,5vw,48px);bottom:clamp(56px,10vh,96px);font:400 10px/1 "Jost",sans-serif;letter-spacing:.3em;color:#6c675e;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scroll{display:none}
+.scroll::after{content:"";width:1px;height:56px;background:rgba(43,42,38,.45);transform-origin:top;animation:sc 2.2s ease-in-out infinite}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.logo{font-family:"Libre Baskerville",serif;font-weight:700;font-size:clamp(30px,7vw,46px);letter-spacing:.01em;line-height:1.1}
+.tag{font-size:13px;color:var(--sub);margin:10px 0 40px;letter-spacing:.12em}
+.hero .tag{margin:6px 0 20px}
+.hero .logo{font-size:clamp(26px,6.4vw,44px)}
+.hero h1{font-size:clamp(24px,6.2vw,38px);line-height:1.7;margin-bottom:16px}
+.hero h1{text-wrap:wrap}
+@media(min-width:900px){.hero{align-items:flex-start}.hero h1{font-size:clamp(22px,2vw,34px)}.hero .logo{font-size:clamp(26px,2.4vw,40px)}.hero .lead{font-size:max(14px,1.1vw)}.hero .w{margin:0 auto 0 6%;max-width:none;width:42%;padding:clamp(32px,6svh,72px) 0 0}.hero .cta-row{flex-direction:row;align-items:center}}
+.hero .lead{margin-bottom:24px;font-size:15px;line-height:1.9}
+.cta-row{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}
+
+/* empathy */
+.em{background:var(--paper)}
+.em h2{margin-bottom:40px}
+.checks{list-style:none;margin:0 0 48px;padding:0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:16px 18px;background:var(--bg);border-radius:10px}
+.checks li::before{content:"";width:18px;height:18px;margin-top:6px;border:1px solid var(--sub);border-radius:4px;background:linear-gradient(var(--pink),var(--pink)) center/0 0 no-repeat;transition:background-size .5s .5s}
+.checks li.on::before{background-size:10px 10px;border-color:var(--pink)}
+.quiet{font-size:15px;color:var(--sub);border-left:2px solid var(--pink);padding-left:18px}
+
+/* reframe */
+.big{font-size:clamp(24px,6vw,36px);line-height:1.8;margin-bottom:34px}
+
+/* concept */
+.concept{background:var(--green);color:var(--onG)}
+.concept .lab{color:#e7a9bd}
+.concept h2{margin-bottom:46px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:46px}
+.pair div{border-top:1px solid rgba(239,233,221,.35);padding-top:20px}
+.pair .en{font-size:24px;display:block;margin-bottom:4px}
+.pair small{display:block;font-size:13px;opacity:.7;margin-bottom:14px}
+.concept .mk{--mk:rgba(196,150,150,.42)}
+
+/* what */
+.what h2{margin-bottom:18px}
+.what .intro{color:var(--sub);margin-bottom:56px}
+.items{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.item{background:var(--paper);border-radius:14px;padding:30px 26px}
+.item h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.item h3::before{content:"";width:22px;height:1px;background:var(--sub);opacity:.6;flex:none}
+.item p{margin:0;font-size:15px}
+.item.wide{grid-column:1/-1;background:var(--sand)}
+.item.wide p{max-width:760px}
+.learned{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.learned li{font-size:14px;line-height:1.8;padding:12px 16px;background:var(--bg);border-radius:10px}
+.learned li b{display:block;font-weight:400;font-size:12px;color:var(--pink);letter-spacing:.1em}
+/* photo */
+.band{margin:0 auto;aspect-ratio:16/9;max-width:1080px;overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover}
+.band figcaption{max-width:1080px;margin:0 auto;padding:10px 22px 0;font-size:12px;color:var(--sub)}
+.bandwrap{background:var(--bg);padding-bottom:6px}
+.step .ph{margin-top:14px;border-radius:10px;width:100%;max-width:420px;aspect-ratio:3/2;object-fit:cover}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 34px}
+.duo img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* slides */
+.slides{background:var(--paper);padding-bottom:80px}
+.slides h2{margin-bottom:14px}
+.slides .intro{color:var(--sub);margin-bottom:36px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 20px;scrollbar-width:none;max-width:1240px;margin:0 auto}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 min(82%,520px);scroll-snap-align:center;margin:0}
+.track img{border-radius:8px;box-shadow:0 10px 30px rgba(40,35,25,.12);width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand)}
+.track img.wide{aspect-ratio:16/9;object-fit:contain}
+.track figcaption{font-size:13px;color:var(--sub);margin-top:12px}
+.nav{display:flex;gap:12px;justify-content:center;margin-top:10px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+
+/* day */
+.day h2{margin-bottom:40px}
+.steps{display:grid;gap:0;border-left:1px solid var(--line);margin-left:6px}
+.step{position:relative;padding:0 0 38px 30px}
+.step::before{content:"";position:absolute;left:-7px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--green)}
+.step.on::before{background:var(--green);transition:background .6s .3s}
+.step b{font-weight:500;display:block;font-size:14px;color:var(--pink);letter-spacing:.12em}
+.step p{margin:4px 0 0}
+.note{font-size:12px;color:var(--sub)}
+
+/* who */
+.who{background:var(--sand)}
+.blur{position:relative;isolation:isolate;overflow:hidden;background:#efe9de}
+.blur::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bgimg) center/cover no-repeat;transform:scale(1.05)}
+.blur::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(246,242,234,.58)}
+.blur.who{--bgimg:url(img/b-shelf.jpg)}
+.blur.end{--bgimg:url(img/b-living.jpg)}
+.blur,.blur .soft{color:#2b2a26}
+.blur .soft,.blur.end p{color:#4a463f}
+.blur.end .big{color:#2b2a26}
+.blur li{border-bottom-color:rgba(43,42,38,.18)}
+.who h2{margin-bottom:36px}
+.who ul{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:4px}
+.who li{font-size:clamp(17px,4.4vw,20px);padding:12px 0;border-bottom:1px solid var(--line)}
+.who .soft{font-size:15px;color:var(--sub)}
+
+/* voices */
+.voices h2{margin-bottom:36px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.v{background:var(--paper);border-radius:14px;padding:30px 26px;position:relative}
+.v::before{content:"“";font-family:"Libre Baskerville",serif;font-size:60px;line-height:1;color:var(--pink);position:absolute;top:10px;left:18px;opacity:.5}
+.v p{margin:22px 0 14px;font-size:15px}
+.v small{color:var(--sub);font-size:13px}
+
+/* ayaka */
+.ayaka{background:var(--paper)}
+.ayaka h2{margin-bottom:30px}
+.facts{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:10px}
+.facts li{padding-left:20px;position:relative;font-size:15px}
+.facts li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:1px;background:var(--pink)}
+
+/* price */
+.price{background:var(--green);color:var(--onG)}
+.price .lab{color:#e7a9bd}
+.card{background:var(--bg);color:var(--ink);border-radius:18px;padding:44px 28px;text-align:center;max-width:640px;margin:36px auto 0}
+.card .yen{font-size:clamp(40px,11vw,58px);font-weight:300;letter-spacing:.02em;line-height:1.2}
+.card .yen small{font-size:16px;margin-left:4px}
+.card .per{font-size:14px;color:var(--sub);margin-bottom:26px}
+.card ul{list-style:none;padding:0;margin:0 auto 32px;text-align:left;max-width:380px;display:grid;gap:8px}
+.card li{font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;max-width:900px;margin-inline:auto}
+.flow div{border-top:1px solid rgba(239,233,221,.35);padding-top:16px;font-size:14px}
+.flow b{display:block;font-family:"Libre Baskerville",serif;font-weight:400;font-size:22px;color:#e7a9bd;margin-bottom:6px}
+
+/* faq */
+.faq h2{margin-bottom:30px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{list-style:none;cursor:pointer;padding:16px 36px 16px 0;position:relative;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border-right:1px solid var(--sub);border-bottom:1px solid var(--sub);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{font-size:15px;color:var(--sub);padding:0 0 12px}
+
+/* end */
+.end{text-align:center;padding:120px 0 140px}
+.end .big{margin-bottom:24px}
+.end p{color:var(--sub);margin-bottom:40px}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:clamp(72px,10vw,110px) 24px 150px;letter-spacing:.14em;line-height:2}
+footer .logo{font-size:clamp(24px,6vw,30px);color:var(--ink);margin-bottom:14px;letter-spacing:.06em;line-height:1.4}
+
+/* sticky */
+#stick{position:fixed;left:50%;white-space:nowrap;width:max-content;max-width:calc(100vw - 32px);padding:0 26px;bottom:14px;transform:translate(-50%,140%);transition:transform .5s;z-index:20;box-shadow:0 10px 30px rgba(20,30,20,.25)}
+#stick.on{transform:translate(-50%,0)}
+
+@media(max-width:760px){
+section{padding:76px 0}
+.learned{grid-template-columns:minmax(0,1fr)}
+.items,.vs,.pair{grid-template-columns:minmax(0,1fr)}
+.flow{grid-template-columns:minmax(0,1fr)}
+#dot{width:28px;height:28px;left:12px}
+#dot::after{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.rv,.mk,#stick,.checks li::before{transition:none}.hero .bg img,.scroll::after{animation:none;transform:none}
+.rv{opacity:1;transform:none}.mk{background-size:100% 100%}
+}
+@media(max-width:599px){.hero .logo,.hero .tag,.hero h1{margin-left:19vw}.hero h1{font-size:min(5.6vw,24px);letter-spacing:.04em}.hero .logo{font-size:min(7vw,30px)}.hero .tag{letter-spacing:.06em;font-size:11px;white-space:nowrap}}
+.hd{position:relative}.hd .it{position:absolute;right:0;bottom:0;height:auto;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(40,30,20,.12))}.it-chair{width:clamp(96px,27vw,150px)}.it-bear{width:clamp(118px,34vw,190px);bottom:-6px!important}.it-vase{width:clamp(78px,21vw,118px)}.price .it{filter:none}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="dot" aria-hidden="true"></div>
+
+<header class="hero">
+<picture class="bg"><img src="img/h-bear.jpg" alt="わたしの家の白い壁と、本棚の上のしろくまの置物と植物" fetchpriority="high"></picture>
+<div class="w">
+<div>
+<div class="logo">yohaku toiro</div>
+<div class="tag">オンラインコミュニティ｜月額メンバー</div>
+<h1>いつもの<wbr>暮らしから、<br><span class="mk">まだ<wbr>知らない<wbr>楽しみへ</span>。</h1>
+<p class="lead">「なんか<wbr>おもしろそう」で<wbr>始めていい<wbr>場所。<br>LINEの<wbr>オープンチャットと<wbr>Zoomで、<wbr>ゆるやかに<wbr>つながる<wbr>コミュニティです。</p>
+<div class="cta-row">
+<a class="btn" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
+<a class="ghost" href="#em">中身を<wbr>見てみる</a>
+</div>
+</div>
+</div>
+</div>
+<div class="scroll" aria-hidden="true">SCROLL</div>
+</header>
+
+<section class="em" id="em">
+<div class="w nar">
+<span class="lab rv">Is this you?</span>
+<h2 class="rv">「気に<wbr>なる」は<wbr>増えていくのに、<br><span class="mk">いつも<wbr>保存するだけ</span>で<wbr>終わってない？</h2>
+<ul class="checks">
+<li class="rv">素敵な<wbr>暮らしの<wbr>投稿を<wbr>見ては、<wbr>保存して、<wbr>そのまま。</li>
+<li class="rv">毎日に<wbr>大きな<wbr>不満は<wbr>ない。<wbr>でも、<wbr>なんとなく<wbr>物足りない。</li>
+<li class="rv">新しい<wbr>ことを<wbr>始めたい<wbr>気持ちは<wbr>あるのに、<wbr>何から<wbr>始めたら<wbr>いいかわからない。</li>
+<li class="rv">Instagramの<wbr>発信や<wbr>AI、<wbr>気に<wbr>なっては<wbr>いるけど、<wbr>ひとりだと<wbr>手が<wbr>とまる。</li>
+<li class="rv">仕事と<wbr>家の<wbr>こと<wbr>以外で、<wbr>ふと<wbr>話せる<wbr>場所が<wbr>ほしい。</li>
+</ul>
+<p class="quiet rv">1年前に<wbr>保存した<wbr>投稿が<wbr>ふと<wbr>目に<wbr>入って、<br>「来年も<wbr>同じ<wbr>こと<wbr>思ってたら、<wbr>ちょっと<wbr>嫌だな」って<wbr>思った<wbr>こと、<wbr>ないかな。</p>
+</div>
+</section>
+
+<section class="reframe">
+<div class="w nar">
+<span class="lab rv">First step</span>
+<p class="big rv">やりたい<wbr>ことは、<br><span class="mk">決まってなくていい</span>。</p>
+<p class="rv">「始める<wbr>前に、<wbr>やりたい<wbr>ことを<wbr>決めなきゃ」と<wbr>思うと、<wbr>なかなか<wbr>一歩が<wbr>出ない。</p>
+<p class="rv">yohaku toiroは、<wbr>「なんか<wbr>おもしろそう」くらいの<wbr>気持ちで<wbr>来ていい<wbr>場所です。<wbr>誰かの<wbr>話を<wbr>聞いてみたり、<wbr>ちょっと<wbr>試してみたり。<wbr>そうしている<wbr>うちに、<wbr>自分の<wbr>好きな<wbr>ことや、<wbr>やってみたいことが、<wbr>少し<wbr>ずつ<wbr>見えてきます。</p>
+<p class="rv">聞くだけの<wbr>日が<wbr>あっても、<wbr>気軽に<wbr>話す日が<wbr>あっても。<wbr>そこに<wbr>いる<wbr>みんなで、<wbr>少し<wbr>ずつ<wbr>育てていけたらと<wbr>思っています。</p>
+</div>
+</section>
+
+<div class="bandwrap"><figure class="band rv"><img src="img/w-living.jpg" alt="白い壁のリビングに、リースと籐の椅子と大きな植物" loading="lazy"></figure></div>
+
+<section class="concept">
+<div class="w nar">
+<span class="lab rv">Concept</span>
+<h2 class="rv">余白の<wbr>中で、<br><span class="mk">それぞれの<wbr>色を<wbr>育てる</span>。</h2>
+<div class="pair">
+<div class="rv"><span class="en">yohaku</span><small>余白</small><p>毎日を<wbr>少し<wbr>心地よく<wbr>する<wbr>余白。<br>自分らしく<wbr>いられる<wbr>余白。<br>新しい<wbr>考え方が<wbr>入る<wbr>余白。</p></div>
+<div class="rv"><span class="en">toiro</span><small>十人十色</small><p>暮らしも、<wbr>働き方も、<wbr>大事に<wbr>したい<wbr>ことも、<wbr>人それぞれ。<br>正解は<wbr>ひとつじゃない。</p></div>
+</div>
+<p class="rv">メンバーさんは、<wbr>会社員、<wbr>フリーランス、<wbr>副業を<wbr>している<wbr>人などさまざま。<wbr>いろんな<wbr>色を<wbr>持った<wbr>人たちが、<wbr>心地よい<wbr>余白の<wbr>中で<wbr>集まっています。</p>
+</div>
+</section>
+
+<section class="what">
+<div class="w">
+<div class="nar">
+<span class="lab rv">In the community</span>
+<h2 class="rv">yohaku toiroで、<br><span class="mk">いまやっている<wbr>こと</span></h2>
+<p class="intro rv">わたしが<wbr>今試している<wbr>こと、<wbr>新しく<wbr>取り入れている<wbr>ことを、<wbr>どんどん<wbr>惜しみなく<wbr>シェアしています。</p>
+</div>
+<div class="items">
+<div class="item rv"><h3>LINEの<wbr>オープンチャット</h3><p>毎日の<wbr>やりとりの<wbr>場。<wbr>Instagramの<wbr>発信の<wbr>こと、<wbr>AIの<wbr>使い方、<wbr>暮らしの<wbr>ことまで、<wbr>気づいた<wbr>ことを<wbr>そのまま<wbr>配信しています。<wbr>読むだけの<wbr>日が<wbr>あっても<wbr>大丈夫。</p></div>
+<div class="item rv"><h3>Zoomの<wbr>お話会・講座</h3><p>月に<wbr>1〜2回ほど。<wbr>気に<wbr>なる<wbr>テーマの<wbr>ときだけ<wbr>参加で<wbr>OK。<wbr>少人数で<wbr>ゆっくり話す回も<wbr>あります。</p></div>
+<div class="item rv"><h3>メンバー専用の<wbr>アーカイブ</h3><p>配信や<wbr>講座は、<wbr>メンバー専用の<wbr>ページに<wbr>まとめています。<wbr>その<wbr>場に<wbr>参加できなくても、<wbr>あとから<wbr>自分の<wbr>ペースで<wbr>読み返せます。</p></div>
+<div class="item rv"><h3>リクエストから<wbr>生まれる<wbr>こと</h3><p>「これ知りたい」<wbr>「これやってみたい」の<wbr>声から、<wbr>次の<wbr>配信や<wbr>講座が<wbr>生まれる<wbr>ことも。</p></div>
+<div class="item wide rv"><h3>これまでの<wbr>講座・ワーク<wbr>（一部）</h3><p>Instagramの<wbr>ことも、<wbr>AIの<wbr>ことも、<wbr>自分の<wbr>これからを<wbr>考える<wbr>ことも。<wbr>ワークシートつきの<wbr>回も<wbr>あります。</p>
+<ul class="learned">
+<li><b>目標と<wbr>気持ち</b>1年の<wbr>目標の<wbr>立て方と、<wbr>気持ちが<wbr>続く<wbr>考え方</li>
+<li><b>これからの<wbr>こと</b>やりたい<wbr>ことを<wbr>全部<wbr>書き出して、<wbr>これからの<wbr>自分を<wbr>考える<wbr>ワーク</li>
+<li><b>Instagram</b>見てくれた<wbr>人に<wbr>届く<wbr>発信を、<wbr>どう<wbr>組み立てるか</li>
+<li><b>Instagram</b>自分の<wbr>強みや<wbr>大事に<wbr>したい<wbr>ことから、<wbr>発信の<wbr>テーマを<wbr>見つける</li>
+<li><b>AI</b>AIに<wbr>質問して<wbr>もらいながら、<wbr>自分の<wbr>ことを<wbr>整理する<wbr>方法</li>
+<li><b>AI</b>AIを<wbr>毎日の<wbr>暮らしや<wbr>仕事に<wbr>取り入れる、<wbr>具体的な<wbr>使い方</li>
+<li><b>Instagram</b>フォロワー以外の<wbr>人にも<wbr>届く、<wbr>リールの<wbr>試し方</li>
+<li><b>暮らし</b>部屋と<wbr>気持ちを<wbr>軽くする、<wbr>ものの<wbr>手放し方</li>
+</ul></div></div>
+</div>
+</div>
+</section>
+
+<section class="slides">
+<div class="w nar">
+<span class="lab rv">Peek inside</span>
+<h2 class="rv">実際の<wbr>スライドを、<span class="mk">少しだけ</span>。</h2>
+<p class="intro rv">講座や<wbr>配信で<wbr>使っている<wbr>スライドです。<wbr>横に<wbr>スワイプして<wbr>見てみてね。</p>
+</div>
+<div class="track" id="track" tabindex="0" aria-label="スライドの例">
+<figure><img src="img/s-korekara.jpg" alt="スライド「これからのわたしを、自分で選ぶ」の表紙" loading="lazy"><figcaption>これからの<wbr>わたしを、<wbr>自分で<wbr>選ぶ</figcaption></figure>
+<figure><img src="img/s-zenbu.jpg" alt="ワーク「やりたいことを全部出す」のスライド" loading="lazy"><figcaption>ワーク｜やりたい<wbr>ことを<wbr>全部出す</figcaption></figure>
+<figure><img src="img/s-kyou.jpg" alt="「その自分だったら、今日どうする？」の問いかけのスライド" loading="lazy"><figcaption>その<wbr>自分だったら、<wbr>今日どうする？</figcaption></figure>
+<figure><img src="img/s-seikai.jpg" alt="「絶対的な正解なんてない」のスライド" loading="lazy"><figcaption>絶対的な<wbr>正解なんてない</figcaption></figure>
+<figure><img class="wide" src="img/s-muse.jpg" alt="AI活用の講座の表紙スライド" loading="lazy"><figcaption>AI活用｜AIを、<wbr>毎日の<wbr>中で<wbr>どう<wbr>使う？</figcaption></figure>
+<figure><img class="wide" src="img/s-muse3.jpg" alt="AIでできることを3つにまとめたスライド" loading="lazy"><figcaption>AI活用｜できる<wbr>ことを、<wbr>ざっくり<wbr>3つ</figcaption></figure>
+<figure><img class="wide" src="img/s-museirai.jpg" alt="AIへのお願いのしかたの例をまとめたスライド" loading="lazy"><figcaption>AI活用｜AIへの<wbr>お願いの<wbr>しかたの<wbr>例</figcaption></figure>
+</div>
+<div class="nav"><button type="button" id="prev" aria-label="前のスライド">←</button><button type="button" id="next" aria-label="次のスライド">→</button></div>
+</section>
+
+<div class="bandwrap"><figure class="band rv"><img src="img/w-kitchen.jpg" alt="白い壁のキッチンに、枝ものと小さな植物" loading="lazy"></figure></div>
+
+<section class="day">
+<div class="w nar">
+<span class="lab rv">Everyday</span>
+<h2 class="rv">入ってからの<wbr>毎日は、<br><span class="mk">たとえば<wbr>こんな<wbr>感じ</span>。</h2>
+<div class="steps">
+<div class="step rv"><b>朝</b><p>通勤中に<wbr>オープンチャットを<wbr>のぞいて、<wbr>気に<wbr>なった<wbr>話を<wbr>ひとつ持ち帰る。</p></div>
+<div class="step rv"><b>夜</b><p>自分の<wbr>時間に、<wbr>気に<wbr>なる<wbr>テーマの<wbr>Zoomだけ<wbr>参加。<wbr>疲れた<wbr>日は<wbr>聞くだけ、<wbr>あとから<wbr>アーカイブでも。</p></div>
+<div class="step rv"><b>休日</b><p>「やってみたい」と<wbr>思った<wbr>ことを、<wbr>ひとつだけ試してみる。</p></div>
+</div>
+<p class="note rv">過ごし方の<wbr>一例です。<wbr>参加の<wbr>しかたは<wbr>人それぞれ。</p>
+</div>
+</section>
+
+<section class="who blur">
+<div class="w nar">
+<span class="lab rv">Who I hope to meet</span>
+<h2 class="rv">こんな<wbr>人と、<span class="mk">つながれたら</span>。</h2>
+<ul>
+<li class="rv">今を、<wbr>ちょっと<wbr>よく<wbr>したい<wbr>人</li>
+<li class="rv">新しい<wbr>ことに<wbr>挑戦してみたい<wbr>人</li>
+<li class="rv">仕事や<wbr>家庭とは<wbr>別の<wbr>つながりが<wbr>ほしい<wbr>人</li>
+<li class="rv">誰かの<wbr>話から、<wbr>刺激を<wbr>もらいたい<wbr>人</li>
+<li class="rv">正解を<wbr>もらうより、<wbr>自分で<wbr>考えて<wbr>選んでいきたい<wbr>人</li>
+</ul>
+<p class="soft rv">無理に<wbr>がんばる<wbr>ためではなく、<wbr>気に<wbr>なる<wbr>ことを、<wbr>気に<wbr>なる<wbr>タイミングで。</p>
+</div>
+</section>
+
+<section class="voices">
+<div class="w">
+<div class="nar hd"><img class="it it-chair rv" src="img/it-chair.png" alt="" decoding="async"><span class="lab rv">Voices</span>
+<h2 class="rv">メンバーさんの<wbr>声</h2></div>
+<div class="vs">
+<div class="v rv"><p>「何かを<wbr>頑張らなきゃ」と<wbr>いう<wbr>感じではなく、<wbr>ゆる<wbr>く<wbr>つながりながら<wbr>刺激も<wbr>もらえる。<wbr>忙しい<wbr>日常から<wbr>少し<wbr>離れて、<wbr>新たな<wbr>居場所が<wbr>できたように<wbr>感じています。</p><small>30代｜フリーランス</small></div>
+<div class="v rv"><p>Instagram運用や<wbr>暮らしの<wbr>こと、<wbr>健康の<wbr>ことまで、<wbr>いろいろな<wbr>ジャンルの<wbr>話を<wbr>聞けるのも<wbr>魅力です。<wbr>新しい<wbr>発見や<wbr>学びが<wbr>あって、<wbr>普段の<wbr>生活だけでは<wbr>出会えなかった<wbr>考え方に<wbr>触れられるのが<wbr>楽しいです！</p><small>40代｜会社員</small></div>
+</div>
+</div>
+</section>
+
+<div class="bandwrap"><figure class="band rv"><img src="img/w-shelf.jpg" alt="大きな植物と、白い壁の前の吊るした植物" loading="lazy"></figure></div>
+
+<section class="ayaka">
+<div class="w nar">
+<span class="lab rv">From ayaka</span>
+<h2 class="rv">はじめまして、<span class="mk">あやかです</span>。</h2>
+<div class="duo rv"><img src="img/p-face.jpg" alt="家の鏡の前で、カメラを持つあやか" loading="lazy"><img src="img/p-cake.jpg" alt="机の上のチーズケーキと、開いたノート" loading="lazy"></div>
+<ul class="facts">
+<li class="rv">住宅会社で、<wbr>建築士・インテリアコーディネーターと<wbr>して<wbr>15年</li>
+<li class="rv">2024年に<wbr>Instagramを<wbr>始めて、<wbr>自分で<wbr>リノベーションした<wbr>家での<wbr>暮らしを<wbr>発信</li>
+<li class="rv">1年半の<wbr>副業を<wbr>経て、<wbr>2026年の<wbr>春に<wbr>フリーランスに</li>
+<li class="rv">今は<wbr>住宅会社の<wbr>広報や、<wbr>SNSの<wbr>運用・<wbr>ディレクションの<wbr>仕事を<wbr>しています</li>
+</ul>
+<p class="rv">発信を<wbr>続けてきて<wbr>よかったと<wbr>思うのは、<wbr>住んでいる<wbr>場所や<wbr>年齢に<wbr>関係なく、<wbr>感覚の<wbr>近い<wbr>人と<wbr>つながれた<wbr>こと。<wbr>少し<wbr>前なら、<wbr>存在も<wbr>知らずに<wbr>会うことも<wbr>なかったはずの<wbr>人たちです。</p>
+<p class="rv">yohaku toiroも、<wbr>そんな<wbr>ふうに<wbr>感覚の<wbr>近い<wbr>人と<wbr>出会えて、<span class="mk">いつもの<wbr>暮らしに<wbr>ちょっと<wbr>楽しみが<wbr>増える<wbr>場所</span>に<wbr>していけたらうれしいです。</p>
+</div>
+</section>
+
+<section class="price" id="join">
+<div class="w">
+<div class="nar hd"><img class="it it-bear rv" src="img/it-bear.png" alt="" decoding="async"><span class="lab rv">Join</span>
+<h2 class="rv">参加に<wbr>ついて</h2></div>
+<div class="card rv">
+<div class="per">yohaku toiro｜月額メンバー</div>
+<div class="yen">3,980<small>円／月</small></div>
+<div class="per">クレジットカードで、<wbr>毎月<wbr>自動の<wbr>お支払い</div>
+<ul>
+<li>LINEの<wbr>オープンチャット</li>
+<li>Zoomの<wbr>お話会・講座<wbr>（月に<wbr>1〜2回ほど）</li>
+<li>メンバー専用の<wbr>アーカイブ</li>
+</ul>
+<a class="btn" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>お支払い<wbr>ページへ</small></a>
+</div>
+<div class="flow">
+<div class="rv"><b>1</b>ボタンから、<wbr>お支払い<wbr>ページへ。</div>
+<div class="rv"><b>2</b>お名前・Instagramの<wbr>アカウント・<wbr>メールアドレスを<wbr>入れて、<wbr>お支払い。</div>
+<div class="rv"><b>3</b>完了画面の<wbr>案内から、<wbr>オープンチャットへ。</div>
+</div>
+</div>
+</section>
+
+<section class="faq">
+<div class="w nar">
+<div class="hd"><img class="it it-vase rv" src="img/it-vase.png" alt="" decoding="async"><span class="lab rv">Q&amp;A</span>
+<h2 class="rv">よく<wbr>ある<wbr>質問</h2></div>
+<details class="rv"><summary>やりたいことが<wbr>決まっていなくても<wbr>大丈夫？</summary><p>大丈夫です。<wbr>やりたい<wbr>ことを<wbr>探しにくる<wbr>場所でもあります。<wbr>「なんか<wbr>おもしろそう」くらいの<wbr>気持ちで<wbr>来てください。</p></details>
+<details class="rv"><summary>忙しくて、<wbr>あまり<wbr>参加できないかも。</summary><p>参加しな<wbr>きゃいけない<wbr>決まりは<wbr>ありません。<wbr>読むだけ、<wbr>聞くだけの<wbr>日が<wbr>あっても<wbr>大丈夫。<wbr>講座や<wbr>配信は<wbr>アーカイブに<wbr>残るので、<wbr>あとから<wbr>自分の<wbr>ペースで<wbr>見られます。</p></details>
+<details class="rv"><summary>知らない<wbr>人ばかりで、<wbr>なじめるか<wbr>心配。</summary><p>最初は<wbr>オープンチャットを<wbr>のぞくだけでも<wbr>大丈夫です。<wbr>話したくなった<wbr>ときに、<wbr>話したい<wbr>ことを。</p></details>
+<details class="rv"><summary>Zoomは<wbr>顔を<wbr>出さないとだめ？</summary><p>顔を<wbr>出さずに、<wbr>聞くだけの<wbr>参加でも<wbr>大丈夫です。</p></details>
+<details class="rv"><summary>途中で<wbr>やめる<wbr>ことは<wbr>できる？</summary><p>いつでも<wbr>やめられます。<wbr>合わないなと<wbr>思ったら、<wbr>気軽に<wbr>やめてくださいね。</p></details>
+<details class="rv"><summary>Instagramの<wbr>発信を<wbr>していなくても<wbr>参加できる？</summary><p>できます。<wbr>発信の<wbr>ことだけでなく、<wbr>暮らしや<wbr>働き方、<wbr>AIの<wbr>ことなど、<wbr>いろいろな<wbr>話を<wbr>しています。<wbr>お申し込みの<wbr>ときに、<wbr>Instagramの<wbr>アカウントを<wbr>入れて<wbr>もらっています。</p></details>
+</div>
+</section>
+
+<section class="end blur">
+<div class="w nar">
+<p class="big rv">その<wbr>「気に<wbr>なる」を、<br><span class="mk">保存だけで<wbr>終わらせない</span>。</p>
+<p class="rv">余白の<wbr>中で、<wbr>あなたの<wbr>色を<wbr>育てていこう。</p>
+<a class="btn rv" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
+</div>
+</section>
+
+<footer>
+<div class="logo">yohaku toiro</div>
+<div>十人十色の、<wbr>余白と<wbr>暮らし。</div>
+</footer>
+
+<a class="btn" id="stick" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
+
+<script>
+{
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}},{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv,.mk,.checks li,.step').forEach(el=>io.observe(el));
+const bar=document.getElementById('bar'),dot=document.getElementById('dot'),stick=document.getElementById('stick'),hero=document.querySelector('.hero'),join=document.getElementById('join'),end=document.querySelector('.end');
+const onScroll=()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?h.scrollTop/max*100:0;bar.style.width=p+'%';dot.style.setProperty('--p',p+'%');
+const pastHero=hero.getBoundingClientRect().bottom<0;
+const nearJoin=[join,end].some(s=>{const r=s.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
+stick.classList.toggle('on',pastHero&&!nearJoin)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const t=document.getElementById('track');
+const go=d=>{const f=t.querySelector('figure');const w=f?f.getBoundingClientRect().width+18:300;t.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+}
+</script>
+</body>
+</html>
