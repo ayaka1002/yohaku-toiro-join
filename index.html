@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>yohaku toiro｜月額メンバー</title>
-<meta name="claude:search" content="オンラインコミュニティ「yohaku toiro」の月額メンバー募集ページ。スクロールしながら、コミュニティの考え方、実際の配信や講座のスライド、参加のしかたと料金を読み、申し込みボタンから参加できる。アースカラーと細いゴシック体の縦長ランディングページで、読み進めるとマーカー線が引かれていく。">
+<meta name="claude:search" content="オンラインコミュニティ「yohaku toiro」の月額メンバー募集ページ。スクロールしながら、コミュニティの考え方、実際の配信や講座のスライド、これまでの活動の写真、料金と参加のしかたを読み、申し込みボタンから参加できる。アースカラーと細いゴシック体の縦長ランディングページで、読み進めるとマーカー線が引かれていく。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
@@ -48,8 +48,9 @@ h1,h2,h3,.big{text-wrap:balance}
 
 /* progress */
 #bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--pink);z-index:30}
-#dot{position:fixed;left:16px;bottom:18px;width:34px;height:34px;border-radius:50%;z-index:30;background:conic-gradient(var(--green) var(--p,0%),transparent 0);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
-#dot::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--bg)}
+#dot{position:fixed;left:14px;bottom:16px;width:50px;height:50px;border-radius:50%;z-index:30;background:conic-gradient(var(--green) var(--p,0%),var(--line) 0);display:grid;place-items:center;text-decoration:none;font-size:11px;font-weight:400;letter-spacing:.06em;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;isolation:isolate}
+#dot.on{opacity:1;visibility:visible}
+#dot::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg);z-index:-1}
 
 /* hero */
 .hero{position:relative;display:block;color:#2b2a26;background:#d6d8d8;overflow:hidden;min-height:max(100svh,900px)}
@@ -110,11 +111,6 @@ h1,h2,h3,.big{text-wrap:balance}
 .item h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
 .item h3::before{content:"";width:22px;height:1px;background:var(--sub);opacity:.6;flex:none}
 .item p{margin:0;font-size:15px}
-.item.wide{grid-column:1/-1;background:var(--sand)}
-.item.wide p{max-width:760px}
-.learned{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
-.learned li{font-size:14px;line-height:1.8;padding:12px 16px;background:var(--bg);border-radius:10px}
-.learned li b{display:block;font-weight:400;font-size:12px;color:var(--pink);letter-spacing:.1em}
 /* photo */
 .band{margin:0 auto;aspect-ratio:16/9;max-width:1080px;overflow:hidden}
 .band img{width:100%;height:100%;object-fit:cover}
@@ -123,6 +119,32 @@ h1,h2,h3,.big{text-wrap:balance}
 .step .ph{margin-top:14px;border-radius:10px;width:100%;max-width:420px;aspect-ratio:3/2;object-fit:cover}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 34px}
 .duo img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* toc */
+.toc{padding:14px 0 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:14px}
+.toc li{line-height:1.5}
+.toc a{display:inline-flex;align-items:center;min-height:34px;font-size:12px;letter-spacing:.03em;text-decoration:none;color:var(--sub);white-space:nowrap}
+.toc a::before{content:"";width:8px;height:1px;background:var(--pink);margin-right:6px}
+.toc a:hover{color:var(--pink)}
+.toc a:focus-visible,#dot:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+/* done */
+.done{background:#857c6b;color:#fff;padding:72px 0}
+.done .lab{color:#f0ece2}
+.done h2{font-weight:500;margin-bottom:26px}
+.duo2{display:grid;grid-template-columns:auto minmax(0,300px);gap:20px 48px;align-items:center;justify-content:space-between}
+.hl{list-style:none;margin:0;padding:0;display:grid;gap:8px;justify-items:start}
+.hl li{background:#e9e5dc;color:#2e281a;padding:1px 8px 2px;font-size:15px;line-height:1.6;letter-spacing:.06em;font-weight:400;white-space:nowrap}
+.pile{position:relative;aspect-ratio:100/118}
+.pile img{position:absolute;box-shadow:0 4px 14px rgba(30,24,12,.28)}
+.pile .a{width:42%;left:4%;top:0}
+.pile .d{width:38%;right:0;top:9%}
+.pile .c{width:62%;left:0;top:41%;z-index:2}
+.pile .f{width:34%;right:3%;top:51%;z-index:1}
+.pile .e{width:56%;right:0;bottom:0;z-index:3}
+.from{margin-top:36px;padding-top:26px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.from h3{font-size:18px;font-weight:500}
+.slides .track figure{flex-basis:min(68%,380px)}
 
 /* slides */
 .slides{background:var(--paper);padding-bottom:80px}
@@ -213,11 +235,12 @@ footer .logo{font-size:clamp(24px,6vw,30px);color:var(--ink);margin-bottom:14px;
 
 @media(max-width:760px){
 section{padding:76px 0}
-.learned{grid-template-columns:minmax(0,1fr)}
+.done,.slides{padding:56px 0}
+.duo2{grid-template-columns:auto minmax(0,1fr);gap:14px}
+.hl{gap:7px}.hl li{font-size:12px;padding:1px 6px 2px;letter-spacing:.03em}
 .items,.vs,.pair{grid-template-columns:minmax(0,1fr)}
 .flow{grid-template-columns:minmax(0,1fr)}
-#dot{width:28px;height:28px;left:12px}
-#dot::after{width:20px;height:20px}
+#dot{left:10px;bottom:17px}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -230,7 +253,7 @@ html{scroll-behavior:auto}
 </head>
 <body>
 <div id="bar"></div>
-<div id="dot" aria-hidden="true"></div>
+<a id="dot" href="#toc" aria-label="目次に戻る">目次</a>
 
 <header class="hero">
 <picture class="bg"><img src="img/h-bear.jpg" alt="わたしの家の白い壁と、本棚の上のしろくまの置物と植物" fetchpriority="high"></picture>
@@ -242,13 +265,25 @@ html{scroll-behavior:auto}
 <p class="lead">「なんか<wbr>おもしろそう」で<wbr>始めていい<wbr>場所。<br>LINEの<wbr>オープンチャットと<wbr>Zoomで、<wbr>ゆるやかに<wbr>つながる<wbr>コミュニティです。</p>
 <div class="cta-row">
 <a class="btn" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
-<a class="ghost" href="#em">中身を<wbr>見てみる</a>
+<a class="ghost" href="#toc">中身を<wbr>見てみる</a>
 </div>
 </div>
 </div>
 </div>
 <div class="scroll" aria-hidden="true">SCROLL</div>
 </header>
+
+<nav class="toc" id="toc" aria-label="目次"><div class="w nar">
+<ol>
+<li><a href="#about">どんな場所？</a></li>
+<li><a href="#done">今までやってきたこと</a></li>
+<li><a href="#slides">スライド</a></li>
+<li><a href="#day">入ってからの毎日</a></li>
+<li><a href="#ayaka">あやかについて</a></li>
+<li><a href="#join">料金・参加</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ol>
+</div></nav>
 
 <section class="em" id="em">
 <div class="w nar">
@@ -265,7 +300,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<section class="reframe">
+<section class="reframe" id="about">
 <div class="w nar">
 <span class="lab rv">First step</span>
 <p class="big rv">やりたい<wbr>ことは、<br><span class="mk">決まってなくていい</span>。</p>
@@ -289,7 +324,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<section class="what">
+<section class="what" id="what">
 <div class="w">
 <div class="nar">
 <span class="lab rv">In the community</span>
@@ -301,42 +336,55 @@ html{scroll-behavior:auto}
 <div class="item rv"><h3>Zoomの<wbr>お話会・講座</h3><p>月に<wbr>1〜2回ほど。<wbr>気に<wbr>なる<wbr>テーマの<wbr>ときだけ<wbr>参加で<wbr>OK。<wbr>少人数で<wbr>ゆっくり話す回も<wbr>あります。</p></div>
 <div class="item rv"><h3>メンバー専用の<wbr>アーカイブ</h3><p>配信や<wbr>講座は、<wbr>メンバー専用の<wbr>ページに<wbr>まとめています。<wbr>その<wbr>場に<wbr>参加できなくても、<wbr>あとから<wbr>自分の<wbr>ペースで<wbr>読み返せます。</p></div>
 <div class="item rv"><h3>リクエストから<wbr>生まれる<wbr>こと</h3><p>「これ知りたい」<wbr>「これやってみたい」の<wbr>声から、<wbr>次の<wbr>配信や<wbr>講座が<wbr>生まれる<wbr>ことも。</p></div>
-<div class="item wide rv"><h3>これまでの<wbr>講座・ワーク<wbr>（一部）</h3><p>Instagramの<wbr>ことも、<wbr>AIの<wbr>ことも、<wbr>自分の<wbr>これからを<wbr>考える<wbr>ことも。<wbr>ワークシートつきの<wbr>回も<wbr>あります。</p>
-<ul class="learned">
-<li><b>目標と<wbr>気持ち</b>1年の<wbr>目標の<wbr>立て方と、<wbr>気持ちが<wbr>続く<wbr>考え方</li>
-<li><b>これからの<wbr>こと</b>やりたい<wbr>ことを<wbr>全部<wbr>書き出して、<wbr>これからの<wbr>自分を<wbr>考える<wbr>ワーク</li>
-<li><b>Instagram</b>見てくれた<wbr>人に<wbr>届く<wbr>発信を、<wbr>どう<wbr>組み立てるか</li>
-<li><b>Instagram</b>自分の<wbr>強みや<wbr>大事に<wbr>したい<wbr>ことから、<wbr>発信の<wbr>テーマを<wbr>見つける</li>
-<li><b>AI</b>AIに<wbr>質問して<wbr>もらいながら、<wbr>自分の<wbr>ことを<wbr>整理する<wbr>方法</li>
-<li><b>AI</b>AIを<wbr>毎日の<wbr>暮らしや<wbr>仕事に<wbr>取り入れる、<wbr>具体的な<wbr>使い方</li>
-<li><b>Instagram</b>フォロワー以外の<wbr>人にも<wbr>届く、<wbr>リールの<wbr>試し方</li>
-<li><b>暮らし</b>部屋と<wbr>気持ちを<wbr>軽くする、<wbr>ものの<wbr>手放し方</li>
-</ul></div></div>
+</div>
 </div>
 </div>
 </section>
 
-<section class="slides">
+<section class="done" id="done">
+<div class="w nar">
+<span class="lab rv">So far</span>
+<h2 class="rv">今まで<wbr>やってきた<wbr>こと</h2>
+<div class="duo2 rv">
+<ul class="hl">
+<li>Instagram勉強会</li>
+<li>AIの使い方シェア</li>
+<li>目標と気持ちのワーク</li>
+<li>少人数オンライン交流会</li>
+<li>コラム配信</li>
+<li>捨て活リスト配布</li>
+</ul>
+<div class="pile">
+<img class="a" src="img/c-site.jpg" alt="メンバー専用サイトの画面" loading="lazy">
+<img class="d" src="img/c-column.jpg" alt="コラムのページ" loading="lazy">
+<img class="c" src="img/z-kai2.jpg" alt="Zoomの交流会。4人が画面ごしにピースをしている" loading="lazy">
+<img class="f" src="img/c-less.jpg" alt="手放すものを書き出す「捨て活リスト」のページ" loading="lazy">
+<img class="e" src="img/z-kai1.jpg" alt="Zoomの交流会。3人で話しているパソコンの画面" loading="lazy">
+</div>
+</div>
+<div class="from rv"><h3>これから</h3><ul class="hl"><li>2027年は、オフ会も予定しています</li></ul></div>
+</div>
+</section>
+
+<section class="slides" id="slides">
 <div class="w nar">
 <span class="lab rv">Peek inside</span>
 <h2 class="rv">実際の<wbr>スライドを、<span class="mk">少しだけ</span>。</h2>
 <p class="intro rv">講座や<wbr>配信で<wbr>使っている<wbr>スライドです。<wbr>横に<wbr>スワイプして<wbr>見てみてね。</p>
 </div>
 <div class="track" id="track" tabindex="0" aria-label="スライドの例">
-<figure><img src="img/s-korekara.jpg" alt="スライド「これからのわたしを、自分で選ぶ」の表紙" loading="lazy"><figcaption>これからの<wbr>わたしを、<wbr>自分で<wbr>選ぶ</figcaption></figure>
+<figure><img class="wide" src="img/s-ig1.jpg" alt="Instagram講座の1回目「選ばれる発信の設計図」の表紙スライド" loading="lazy"><figcaption>Instagram｜選ばれる<wbr>発信の<wbr>設計図</figcaption></figure>
+<figure><img class="wide" src="img/s-ig2w.jpg" alt="ワーク「自分の判断を1つ分解する」のスライド" loading="lazy"><figcaption>Instagram｜自分の<wbr>強みを<wbr>見つける<wbr>ワーク</figcaption></figure>
+<figure><img class="wide" src="img/s-muse.jpg" alt="AIエージェント「Muse」の使い方をまとめたスライドの表紙" loading="lazy"><figcaption>AI｜わたしの<wbr>使い方を<wbr>シェア</figcaption></figure>
+<figure><img src="img/s-korekara.jpg" alt="「これからのわたしを、自分で選ぶ」の表紙スライド" loading="lazy"><figcaption>これからの<wbr>わたしを、<wbr>自分で<wbr>選ぶ</figcaption></figure>
 <figure><img src="img/s-zenbu.jpg" alt="ワーク「やりたいことを全部出す」のスライド" loading="lazy"><figcaption>ワーク｜やりたい<wbr>ことを<wbr>全部出す</figcaption></figure>
-<figure><img src="img/s-kyou.jpg" alt="「その自分だったら、今日どうする？」の問いかけのスライド" loading="lazy"><figcaption>その<wbr>自分だったら、<wbr>今日どうする？</figcaption></figure>
-<figure><img src="img/s-seikai.jpg" alt="「絶対的な正解なんてない」のスライド" loading="lazy"><figcaption>絶対的な<wbr>正解なんてない</figcaption></figure>
-<figure><img class="wide" src="img/s-muse.jpg" alt="AI活用の講座の表紙スライド" loading="lazy"><figcaption>AI活用｜AIを、<wbr>毎日の<wbr>中で<wbr>どう<wbr>使う？</figcaption></figure>
-<figure><img class="wide" src="img/s-muse3.jpg" alt="AIでできることを3つにまとめたスライド" loading="lazy"><figcaption>AI活用｜できる<wbr>ことを、<wbr>ざっくり<wbr>3つ</figcaption></figure>
-<figure><img class="wide" src="img/s-museirai.jpg" alt="AIへのお願いのしかたの例をまとめたスライド" loading="lazy"><figcaption>AI活用｜AIへの<wbr>お願いの<wbr>しかたの<wbr>例</figcaption></figure>
 </div>
 <div class="nav"><button type="button" id="prev" aria-label="前のスライド">←</button><button type="button" id="next" aria-label="次のスライド">→</button></div>
 </section>
 
 <div class="bandwrap"><figure class="band rv"><img src="img/w-kitchen.jpg" alt="白い壁のキッチンに、枝ものと小さな植物" loading="lazy"></figure></div>
 
-<section class="day">
+<section class="day" id="day">
 <div class="w nar">
 <span class="lab rv">Everyday</span>
 <h2 class="rv">入ってからの<wbr>毎日は、<br><span class="mk">たとえば<wbr>こんな<wbr>感じ</span>。</h2>
@@ -364,7 +412,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<section class="voices">
+<section class="voices" id="voices">
 <div class="w">
 <div class="nar hd"><img class="it it-chair rv" src="img/it-chair.png" alt="" decoding="async"><span class="lab rv">Voices</span>
 <h2 class="rv">メンバーさんの<wbr>声</h2></div>
@@ -377,7 +425,7 @@ html{scroll-behavior:auto}
 
 <div class="bandwrap"><figure class="band rv"><img src="img/w-shelf.jpg" alt="大きな植物と、白い壁の前の吊るした植物" loading="lazy"></figure></div>
 
-<section class="ayaka">
+<section class="ayaka" id="ayaka">
 <div class="w nar">
 <span class="lab rv">From ayaka</span>
 <h2 class="rv">はじめまして、<span class="mk">あやかです</span>。</h2>
@@ -416,7 +464,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<section class="faq">
+<section class="faq" id="faq">
 <div class="w nar">
 <div class="hd"><img class="it it-vase rv" src="img/it-vase.png" alt="" decoding="async"><span class="lab rv">Q&amp;A</span>
 <h2 class="rv">よく<wbr>ある<wbr>質問</h2></div>
@@ -448,9 +496,10 @@ html{scroll-behavior:auto}
 {
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}},{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.rv,.mk,.checks li,.step').forEach(el=>io.observe(el));
-const bar=document.getElementById('bar'),dot=document.getElementById('dot'),stick=document.getElementById('stick'),hero=document.querySelector('.hero'),join=document.getElementById('join'),end=document.querySelector('.end');
+const bar=document.getElementById('bar'),dot=document.getElementById('dot'),stick=document.getElementById('stick'),toc=document.getElementById('toc'),hero=document.querySelector('.hero'),join=document.getElementById('join'),end=document.querySelector('.end');
 const onScroll=()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?h.scrollTop/max*100:0;bar.style.width=p+'%';dot.style.setProperty('--p',p+'%');
 const pastHero=hero.getBoundingClientRect().bottom<0;
+dot.classList.toggle('on',toc.getBoundingClientRect().bottom<0);
 const nearJoin=[join,end].some(s=>{const r=s.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
 stick.classList.toggle('on',pastHero&&!nearJoin)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
