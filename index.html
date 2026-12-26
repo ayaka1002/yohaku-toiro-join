@@ -249,6 +249,13 @@ html{scroll-behavior:auto}
 }
 @media(max-width:599px){.hero .logo,.hero .tag,.hero h1{margin-left:19vw}.hero h1{font-size:min(5.6vw,24px);letter-spacing:.04em}.hero .logo{font-size:min(7vw,30px)}.hero .tag{letter-spacing:.06em;font-size:11px;white-space:nowrap}}
 .hd{position:relative}.hd .it{position:absolute;right:0;bottom:0;height:auto;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(40,30,20,.12))}.it-chair{width:clamp(96px,27vw,150px)}.it-bear{width:clamp(118px,34vw,190px);bottom:-6px!important}.it-vase{width:clamp(78px,21vw,118px)}.price .it{filter:none}
+/* 募集期間（毎月1〜5日）の表示 */
+.btn.closed{flex-direction:column;gap:0;line-height:1.5;padding-top:9px;padding-bottom:9px}
+.when{font-size:14px;font-weight:400;margin:0}
+.cta-row .when{flex-basis:100%;margin-top:-6px;color:#3a3129}
+.card .when{margin-bottom:14px}
+.end p.when{margin:16px 0 0}
+.dmnote{font-size:13px;color:var(--sub);margin:16px 0 0;line-height:1.8}
 </style>
 </head>
 <body>
@@ -264,8 +271,9 @@ html{scroll-behavior:auto}
 <h1>いつもの<wbr>暮らしから、<br><span class="mk">まだ<wbr>知らない<wbr>楽しみへ</span>。</h1>
 <p class="lead">「なんか<wbr>おもしろそう」で<wbr>始めていい<wbr>場所。<br>LINEの<wbr>オープンチャットと<wbr>Zoomで、<wbr>ゆるやかに<wbr>つながる<wbr>コミュニティです。</p>
 <div class="cta-row">
-<a class="btn" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
+<a class="btn" data-join href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
 <a class="ghost" href="#toc">中身を<wbr>見てみる</a>
+<p class="when"></p>
 </div>
 </div>
 </div>
@@ -445,7 +453,7 @@ html{scroll-behavior:auto}
 <div class="w">
 <div class="nar hd"><img class="it it-bear rv" src="img/it-bear.png" alt="" decoding="async"><span class="lab rv">Join</span>
 <h2 class="rv">参加に<wbr>ついて</h2></div>
-<div class="card rv">
+<div class="card rv" id="entry">
 <div class="per">yohaku toiro｜月額メンバー</div>
 <div class="yen">3,980<small>円／月</small></div>
 <div class="per">クレジットカードで、<wbr>毎月<wbr>自動の<wbr>お支払い</div>
@@ -454,10 +462,12 @@ html{scroll-behavior:auto}
 <li>Zoomの<wbr>お話会・講座<wbr>（月に<wbr>1〜2回ほど）</li>
 <li>メンバー専用の<wbr>アーカイブ</li>
 </ul>
-<a class="btn" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>お支払い<wbr>ページへ</small></a>
+<p class="when"></p>
+<a class="btn" data-join="dm" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>お支払い<wbr>ページへ</small></a>
+<p class="dmnote" hidden>InstagramのDMが<wbr>開くので、<br>「お知らせ」と<wbr>送って<wbr>ください。</p>
 </div>
 <div class="flow">
-<div class="rv"><b>1</b>ボタンから、<wbr>お支払い<wbr>ページへ。</div>
+<div class="rv"><b>1</b>毎月<wbr>1〜5日の<wbr>募集期間に、<wbr>ボタンから、<wbr>お支払い<wbr>ページへ。</div>
 <div class="rv"><b>2</b>お名前・Instagramの<wbr>アカウント・<wbr>メールアドレスを<wbr>入れて、<wbr>お支払い。</div>
 <div class="rv"><b>3</b>完了画面の<wbr>案内から、<wbr>オープンチャットへ。</div>
 </div>
@@ -482,7 +492,8 @@ html{scroll-behavior:auto}
 <div class="w nar">
 <p class="big rv">その<wbr>「気に<wbr>なる」を、<br><span class="mk">保存だけで<wbr>終わらせない</span>。</p>
 <p class="rv">余白の<wbr>中で、<wbr>あなたの<wbr>色を<wbr>育てていこう。</p>
-<a class="btn rv" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
+<a class="btn rv" data-join href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
+<p class="when"></p>
 </div>
 </section>
 
@@ -491,9 +502,26 @@ html{scroll-behavior:auto}
 <div>十人十色の、<wbr>余白と<wbr>暮らし。</div>
 </footer>
 
-<a class="btn" id="stick" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
+<a class="btn" id="stick" data-join href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
 
 <script>
+// 募集は毎月1〜5日（日本時間）。期間中だけ決済ページへ、それ以外はお知らせの受け取り（DM）へ切り替える
+{
+const LAST_DAY=5,DM='https://ig.me/m/ayaka___kurashi';
+const btns=[...document.querySelectorAll('[data-join]')].map(el=>({el,href:el.href,html:el.innerHTML}));
+const update=()=>{
+const j=new Date(Date.now()+9*3600e3),d=j.getUTCDate(),m=j.getUTCMonth()+1,open=d<=LAST_DAY,n=m%12+1;
+for(const {el,href,html} of btns){
+el.classList.toggle('closed',!open);
+el.href=open?href:el.dataset.join==='dm'?DM:'#entry';
+el.innerHTML=open?html:'<small>募集が始まったら</small>お知らせを受け取る';
+}
+document.querySelectorAll('.when').forEach(e=>{e.textContent=open?`今月の募集は${m}/${LAST_DAY}まで`:`次の募集は${n}/1〜${n}/${LAST_DAY}`});
+document.querySelector('.dmnote').hidden=open;
+};
+update();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+}
 {
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}},{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.rv,.mk,.checks li,.step').forEach(el=>io.observe(el));
