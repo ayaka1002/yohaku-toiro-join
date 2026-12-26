@@ -255,7 +255,7 @@ html{scroll-behavior:auto}
 .cta-row .when{flex-basis:100%;margin-top:-6px;color:#3a3129}
 .card .when{margin-bottom:14px}
 .end p.when{margin:16px 0 0}
-.dmnote{font-size:13px;color:var(--sub);margin:16px 0 0;line-height:1.8}
+.linenote{font-size:13px;color:var(--sub);margin:16px 0 0;line-height:1.8}
 </style>
 </head>
 <body>
@@ -463,8 +463,8 @@ html{scroll-behavior:auto}
 <li>メンバー専用の<wbr>アーカイブ</li>
 </ul>
 <p class="when"></p>
-<a class="btn" data-join="dm" href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>お支払い<wbr>ページへ</small></a>
-<p class="dmnote" hidden>InstagramのDMが<wbr>開くので、<br>「お知らせ」と<wbr>送って<wbr>ください。</p>
+<a class="btn" data-join href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>お支払い<wbr>ページへ</small></a>
+<p class="linenote" hidden>公式LINEの<wbr>友だち追加が<wbr>開きます。<br>募集の<wbr>始まりは、<wbr>LINEで<wbr>お知らせします。</p>
 </div>
 <div class="flow">
 <div class="rv"><b>1</b>毎月<wbr>1〜5日の<wbr>募集期間に、<wbr>ボタンから、<wbr>お支払い<wbr>ページへ。</div>
@@ -505,19 +505,19 @@ html{scroll-behavior:auto}
 <a class="btn" id="stick" data-join href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
 
 <script>
-// 募集は毎月1〜5日（日本時間）。期間中だけ決済ページへ、それ以外はお知らせの受け取り（DM）へ切り替える
+// 募集は毎月1〜5日（日本時間）。期間中だけ決済ページへ、それ以外はお知らせの受け取り（公式LINE）へ切り替える
 {
-const LAST_DAY=5,DM='https://ig.me/m/ayaka___kurashi';
+const LAST_DAY=5,LINE='https://lin.ee/7gasrkM';
 const btns=[...document.querySelectorAll('[data-join]')].map(el=>({el,href:el.href,html:el.innerHTML}));
 const update=()=>{
 const j=new Date(Date.now()+9*3600e3),d=j.getUTCDate(),m=j.getUTCMonth()+1,open=d<=LAST_DAY,n=m%12+1;
 for(const {el,href,html} of btns){
 el.classList.toggle('closed',!open);
-el.href=open?href:el.dataset.join==='dm'?DM:'#entry';
+el.href=open?href:LINE;
 el.innerHTML=open?html:'<small>募集が始まったら</small>お知らせを受け取る';
 }
 document.querySelectorAll('.when').forEach(e=>{e.textContent=open?`今月の募集は${m}/${LAST_DAY}まで`:`次の募集は${n}/1〜${n}/${LAST_DAY}`});
-document.querySelector('.dmnote').hidden=open;
+document.querySelector('.linenote').hidden=open;
 };
 update();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
