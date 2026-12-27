@@ -294,6 +294,16 @@ footer .ring{display:block;width:84px;height:84px;margin:0 auto 26px}
 .flow div{border-top-color:var(--line)}.flow b{color:var(--pink)}
 @media(max-width:760px){.hl li{font-size:13px;padding:0}.items{max-width:640px}}
 footer .logo svg{width:min(250px,66vw)}
+/* 一番上は写真・名前・ひとことだけ。説明とボタンは写真の下 */
+.hero .logo{margin-bottom:26px}
+.hero h1{margin-bottom:0}
+.intro0{background:var(--paper);padding:44px 0 48px;text-align:center}
+.intro0 .kind{display:block;font-size:12px;letter-spacing:.12em;color:var(--sub);margin-bottom:12px}
+.intro0 .lead{margin:0 0 28px;font-size:15px;line-height:2}
+.intro0 .cta-row{flex-direction:column;gap:14px}
+.intro0 .cta-row .when{margin:0;color:var(--sub);font-size:13px}
+.intro0 .ghost{display:none}
+.toc .w{display:block}
 </style>
 </head>
 <body>
@@ -305,19 +315,21 @@ footer .logo svg{width:min(250px,66vw)}
 <div class="w">
 <div>
 <div class="logo"><svg class="wm" viewBox="-2 28 1204 214" role="img" aria-label="yohaku toiro"><path d="M0 100 H48 V194 C18 192 0 158 0 100 Z" fill="#D9A62B"/><rect x="52" y="100" width="34" height="140" fill="#B4592F"/><path d="M148 98 A52 52 0 1 0 148.01 98 Z M148 126 A24 24 0 1 1 147.99 126 Z" fill="#F4ECDA" fill-rule="evenodd"/><rect x="216" y="30" width="34" height="170" fill="#F4ECDA"/><path d="M254 200 V128 A28 28 0 0 1 310 128 V200 Z" fill="#E9D3A6"/><path d="M374 99 A51 51 0 1 0 374.01 99 Z M374 136 A14 14 0 1 1 373.99 136 Z" fill="#D9A62B" fill-rule="evenodd"/><rect x="429" y="100" width="32" height="100" fill="#B4592F"/><rect x="478" y="30" width="34" height="170" fill="#E9D3A6"/><path d="M516 150 L550 100 H588 L552 150 Z" fill="#D9A62B"/><path d="M516 154 H553 L590 200 H551 Z" fill="#F4ECDA"/><path d="M604 100 H654 V200 A50 50 0 0 1 604 150 Z" fill="#E9D3A6"/><rect x="658" y="100" width="32" height="100" fill="#F4ECDA"/><rect x="776" y="50" width="34" height="150" fill="#B4592F"/><path d="M772 128 H744 A28 28 0 0 1 772 100 Z M814 100 H842 A28 28 0 0 1 814 128 Z" fill="#E9D3A6"/><circle cx="894" cy="150" r="51" fill="#D9A62B"/><rect x="961" y="100" width="34" height="100" fill="#F4ECDA"/><circle cx="978" cy="68" r="19" fill="#E5337F"/><rect x="1013" y="100" width="34" height="100" fill="#D9A62B"/><path d="M1051 100 H1091 A40 42 0 0 1 1051 142 Z" fill="#E9D3A6"/><path d="M1145 99 A51 51 0 0 0 1145 201 Z" fill="#B4592F"/><path d="M1149 99 A51 51 0 0 1 1149 201 Z" fill="#E9D3A6"/></svg></div>
-<div class="tag">オンラインコミュニティ｜月額メンバー</div>
 <h1>いつもの<wbr>暮らしから、<br><span class="mk">まだ<wbr>知らない<wbr>楽しみへ</span>。</h1>
-<p class="lead">「なんか<wbr>おもしろそう」で<wbr>始めていい<wbr>場所。<br>LINEの<wbr>オープンチャットと<wbr>Zoomで、<wbr>ゆるやかに<wbr>つながる<wbr>コミュニティです。</p>
-<div class="cta-row">
-<a class="btn" data-join href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
-<a class="ghost" href="#toc">中身を<wbr>見てみる</a>
-<p class="when"></p>
-</div>
 </div>
 </div>
 </div>
 <div class="scroll" aria-hidden="true">SCROLL</div>
 </header>
+
+<section class="intro0"><div class="w nar">
+<p class="lead"><span class="kind">オンラインコミュニティ｜月額メンバー</span>「なんか<wbr>おもしろそう」で<wbr>始めていい<wbr>場所。<br>LINEの<wbr>オープンチャットと<wbr>Zoomで、<wbr>ゆるやかに<wbr>つながる<wbr>コミュニティです。</p>
+<div class="cta-row">
+<a class="btn" data-join href="https://buy.stripe.com/8x2bIUdkIgXI8bA8hF7Re01">参加する<small>月額3,980円</small></a>
+<a class="ghost" href="#toc">中身を<wbr>見てみる</a>
+<p class="when"></p>
+</div>
+</div></section>
 
 <nav class="toc" id="toc" aria-label="目次"><div class="w nar">
 <ol>
